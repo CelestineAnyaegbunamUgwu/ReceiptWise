@@ -58,3 +58,8 @@ class User(Base):
         back_populates="user",
         cascade="all, delete-orphan"
     )
+
+    receipts: Mapped[list["Receipt"]] = relationship(
+        back_populates="uploader"
+    )
+
