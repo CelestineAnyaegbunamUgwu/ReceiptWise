@@ -127,3 +127,6 @@ class Expense(Base):
     submitter: Mapped["User"] = relationship(
         back_populates="submitted_expenses"
     )
+policy_evaluations: Mapped[list["PolicyEvaluation"]] = relationship(
+    back_populates="expense"
+)

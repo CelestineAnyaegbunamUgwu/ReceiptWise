@@ -9,6 +9,7 @@ from app.models.extracted_field import ExtractedField
 from app.models.field_correction import FieldCorrection
 from app.models.expense import Expense
 from app.models.expense_policy_rule import ExpensePolicyRule
+from app.models.policy_evaluation import PolicyEvaluation
 __all__ = [
     "Base",
     "User",
