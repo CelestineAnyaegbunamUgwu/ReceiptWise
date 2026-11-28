@@ -97,3 +97,8 @@ class Receipt(Base):
         foreign_keys=[duplicate_of_receipt_id],
         back_populates="duplicate_of"
     )
+
+    extraction_runs: Mapped[list["ExtractionRun"]] = relationship(
+        back_populates="receipt",
+        cascade="all, delete-orphan"
+    )

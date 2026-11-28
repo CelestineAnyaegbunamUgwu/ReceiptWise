@@ -63,3 +63,7 @@ class User(Base):
         back_populates="uploader"
     )
 
+
+    field_corrections: Mapped[list["FieldCorrection"]] = relationship(
+        back_populates="corrected_by_user"
+    )
