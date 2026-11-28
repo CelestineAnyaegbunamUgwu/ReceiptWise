@@ -102,3 +102,7 @@ class Receipt(Base):
         back_populates="receipt",
         cascade="all, delete-orphan"
     )
+
+    expense: Mapped["Expense | None"] = relationship(
+        back_populates="receipt"
+    )

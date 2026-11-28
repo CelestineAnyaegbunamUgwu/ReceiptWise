@@ -67,3 +67,7 @@ class User(Base):
     field_corrections: Mapped[list["FieldCorrection"]] = relationship(
         back_populates="corrected_by_user"
     )
+
+    submitted_expenses: Mapped[list["Expense"]] = relationship(
+        back_populates="submitter"
+    )
