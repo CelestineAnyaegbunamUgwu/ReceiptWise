@@ -32,3 +32,7 @@ class Role(Base):
         back_populates="role",
         cascade="all, delete-orphan"
     )
+
+    expense_policy_rules: Mapped[list["ExpensePolicyRule"]] = relationship(
+    back_populates="approver_role"
+)

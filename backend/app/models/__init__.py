@@ -8,7 +8,7 @@ from app.models.extraction_run import ExtractionRun
 from app.models.extracted_field import ExtractedField
 from app.models.field_correction import FieldCorrection
 from app.models.expense import Expense
-
+from app.models.expense_policy_rule import ExpensePolicyRule
 __all__ = [
     "Base",
     "User",
