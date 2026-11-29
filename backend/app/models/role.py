@@ -34,5 +34,5 @@ class Role(Base):
     )
 
     expense_policy_rules: Mapped[list["ExpensePolicyRule"]] = relationship(
-    back_populates="approver_role"
-)
+        back_populates="approver_role"
+    )

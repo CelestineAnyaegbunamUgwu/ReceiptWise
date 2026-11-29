@@ -2,7 +2,6 @@
 import uuid
 from datetime import date, datetime
 from decimal import Decimal
-
 from sqlalchemy import (
     Date,
     DateTime,
@@ -127,6 +126,6 @@ class Expense(Base):
     submitter: Mapped["User"] = relationship(
         back_populates="submitted_expenses"
     )
-policy_evaluations: Mapped[list["PolicyEvaluation"]] = relationship(
-    back_populates="expense"
-)
+    policy_evaluations: Mapped[list["PolicyEvaluation"]] = relationship(
+        back_populates="expense"
+    )
