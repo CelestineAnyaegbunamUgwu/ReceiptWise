@@ -132,3 +132,6 @@ class Expense(Base):
     financial_validations: Mapped[list["FinancialValidation"]] = relationship(
         back_populates="expense"
     )
+    approval_decisions: Mapped[list["ApprovalDecision"]] = relationship(
+        back_populates="expense"
+    )

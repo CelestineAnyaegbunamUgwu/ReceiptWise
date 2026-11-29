@@ -10,6 +10,7 @@ from app.models.expense import Expense
 from app.models.expense_policy_rule import ExpensePolicyRule
 from app.models.policy_evaluation import PolicyEvaluation
 from app.models.financial_validation import FinancialValidation
+from app.models.approval_decision import ApprovalDecision
 
 __all__ = [
     "Base",
@@ -21,6 +22,7 @@ __all__ = [
     "ExtractedField",
     "FieldCorrection",
     "Expense",
+    "ApprovalDecision",
     "ExpensePolicyRule",
     "PolicyEvaluation",
     "FinancialValidation",

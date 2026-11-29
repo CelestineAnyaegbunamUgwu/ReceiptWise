@@ -71,3 +71,6 @@ class User(Base):
     submitted_expenses: Mapped[list["Expense"]] = relationship(
         back_populates="submitter"
     )
+    approval_decisions: Mapped[list["ApprovalDecision"]] = relationship(
+        back_populates="decided_by_user"
+    )
