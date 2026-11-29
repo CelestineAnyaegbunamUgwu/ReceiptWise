@@ -1,4 +1,3 @@
-
 from app.models.base import Base
 from app.models.user import User
 from app.models.role import Role
@@ -10,6 +9,8 @@ from app.models.field_correction import FieldCorrection
 from app.models.expense import Expense
 from app.models.expense_policy_rule import ExpensePolicyRule
 from app.models.policy_evaluation import PolicyEvaluation
+from app.models.financial_validation import FinancialValidation
+
 __all__ = [
     "Base",
     "User",
@@ -20,4 +21,7 @@ __all__ = [
     "ExtractedField",
     "FieldCorrection",
     "Expense",
+    "ExpensePolicyRule",
+    "PolicyEvaluation",
+    "FinancialValidation",
 ]
