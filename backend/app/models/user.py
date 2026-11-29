@@ -74,3 +74,6 @@ class User(Base):
     approval_decisions: Mapped[list["ApprovalDecision"]] = relationship(
         back_populates="decided_by_user"
     )
+    audit_events: Mapped[list["AuditEvent"]] = relationship(
+        back_populates="actor"
+    )

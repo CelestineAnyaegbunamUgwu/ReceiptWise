@@ -11,6 +11,7 @@ from app.models.expense_policy_rule import ExpensePolicyRule
 from app.models.policy_evaluation import PolicyEvaluation
 from app.models.financial_validation import FinancialValidation
 from app.models.approval_decision import ApprovalDecision
+from app.models.audit_event import AuditEvent
 
 __all__ = [
     "Base",
@@ -23,6 +24,7 @@ __all__ = [
     "FieldCorrection",
     "Expense",
     "ApprovalDecision",
+    "AuditEvent",
     "ExpensePolicyRule",
     "PolicyEvaluation",
     "FinancialValidation",
