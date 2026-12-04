@@ -1,8 +1,13 @@
 
-from fastapi import FastAPI
 from datetime import datetime, timezone
 
-# Initialize the ReceiptWise application
+from fastapi import FastAPI
+from sqlalchemy import text
+
+from app.database import engine
+
+
+# Initialize the ReceiptWise application.
 app = FastAPI(
     title="ReceiptWise API",
     description="Verified Receipt-to-Expense Workflow",
@@ -27,3 +32,21 @@ def health_check():
         "application": "ReceiptWise",
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
+
+
+@app.get("/health/database")
+def database_health_check():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+        return {
+            "status": "healthy",
+            "database": "connected"
+        }
+
+    except Exception:
+        return {
+            "status": "unhealthy",
+            "database": "disconnected"
+        }
