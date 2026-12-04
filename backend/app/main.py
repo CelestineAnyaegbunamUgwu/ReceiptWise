@@ -1,10 +1,11 @@
 
 from datetime import datetime, timezone
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from sqlalchemy import text
+from sqlalchemy.orm import Session
 
-from app.database import engine
+from app.database import get_db
 
 
 # Initialize the ReceiptWise application.
@@ -35,10 +36,11 @@ def health_check():
 
 
 @app.get("/health/database")
-def database_health_check():
+def database_health_check(
+    db: Session = Depends(get_db)
+):
     try:
-        with engine.connect() as connection:
-            connection.execute(text("SELECT 1"))
+        db.execute(text("SELECT 1"))
 
         return {
             "status": "healthy",
