@@ -12,6 +12,9 @@ psycopg[binary]>=3.2,<4.0
 # Configuration and validation
 pydantic-settings>=2.7,<3.0
 
+# Password security
+pwdlib[argon2]>=0.2,<1.0
+
 # File uploads
 python-multipart>=0.0.20,<1.0
 
