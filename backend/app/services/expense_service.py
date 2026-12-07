@@ -1,3 +1,4 @@
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from uuid import UUID
 
@@ -38,7 +39,7 @@ class ExpenseService:
         currency: str = "EUR",
         merchant_name: str | None = None,
         description: str | None = None,
-        expense_date=None,
+        expense_date: date | None = None,
         subtotal: Decimal | None = None,
         tax_amount: Decimal | None = None,
     ) -> Expense:

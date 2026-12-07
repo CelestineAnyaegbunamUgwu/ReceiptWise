@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from sqlalchemy import select
 
 from app.models import Receipt
@@ -53,6 +55,32 @@ class ReceiptRepository(BaseRepository[Receipt]):
         statement = (
             select(Receipt)
             .where(Receipt.status == status)
+            .order_by(Receipt.uploaded_at.desc())
+            .limit(limit)
+            .offset(offset)
+        )
+
+        return list(self.db.scalars(statement).all())
+
+    def get_by_uploader(
+        self,
+        uploaded_by: UUID,
+        limit: int = 100,
+        offset: int = 0
+    ) -> list[Receipt]:
+        """
+        Retrieve receipts uploaded by a specific user.
+        """
+
+        if limit <= 0:
+            raise ValueError("Limit must be greater than zero.")
+
+        if offset < 0:
+            raise ValueError("Offset cannot be negative.")
+
+        statement = (
+            select(Receipt)
+            .where(Receipt.uploaded_by == uploaded_by)
             .order_by(Receipt.uploaded_at.desc())
             .limit(limit)
             .offset(offset)

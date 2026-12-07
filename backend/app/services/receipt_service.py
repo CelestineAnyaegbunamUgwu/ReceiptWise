@@ -116,3 +116,19 @@ class ReceiptService:
             limit,
             offset
         )
+
+    def get_by_uploader(
+        self,
+        uploaded_by: UUID,
+        limit: int = 100,
+        offset: int = 0
+    ) -> list[Receipt]:
+        """
+        Retrieve receipts uploaded by a specific user.
+        """
+
+        return self.receipt_repository.get_by_uploader(
+            uploaded_by,
+            limit,
+            offset
+        )

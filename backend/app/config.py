@@ -25,6 +25,16 @@ class Settings(BaseSettings):
 
     GEMINI_API_KEY: str = ""
 
+    MAX_UPLOAD_SIZE: int = 10 * 1024 * 1024
+
+    UPLOAD_DIRECTORY: Path = PROJECT_ROOT / "storage" / "receipts"
+
+    ALLOWED_UPLOAD_CONTENT_TYPES: list[str] = [
+        "image/jpeg",
+        "image/png",
+        "application/pdf",
+    ]
+
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",

@@ -1,11 +1,13 @@
 
 from datetime import datetime, timezone
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException, status
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.routes.auth import router as auth_router
+from app.routes.receipts import router as receipts_router
 
 
 # Initialize the ReceiptWise application.
@@ -14,6 +16,11 @@ app = FastAPI(
     description="Verified Receipt-to-Expense Workflow",
     version="0.1.0"
 )
+
+
+# Register application routers.
+app.include_router(auth_router)
+app.include_router(receipts_router)
 
 
 @app.get("/")
@@ -48,7 +55,10 @@ def database_health_check(
         }
 
     except Exception:
-        return {
-            "status": "unhealthy",
-            "database": "disconnected"
-        }
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail={
+                "status": "unhealthy",
+                "database": "disconnected"
+            }
+        )

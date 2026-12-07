@@ -36,3 +36,6 @@ sample_data/*
 
 # Evaluation artifacts
 *.tmp
+
+# Private uploaded receipts and files
+storage/
