@@ -1,7 +1,7 @@
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models import User
+from app.models import User, UserRole
 from app.repositories import UserRepository
 from app.security import hash_password, verify_password
 
@@ -22,7 +22,7 @@ class UserService:
         password: str
     ) -> User:
         """
-        Register a new user with a securely hashed password.
+        Register a new user and assign the default Employee role.
         """
 
         email = email.strip().lower()
@@ -42,12 +42,24 @@ class UserService:
         if self.user_repository.get_by_email(email):
             raise ValueError("A user with this email already exists.")
 
+        employee_role = self.user_repository.get_role_by_name("Employee")
+
+        if employee_role is None:
+            raise RuntimeError(
+                "Default Employee role is missing. "
+                "Seed application roles before registering users."
+            )
+
         hashed_password = hash_password(password)
 
         user = User(
             email=email,
             full_name=full_name,
             hashed_password=hashed_password
+        )
+
+        user.user_roles.append(
+            UserRole(role=employee_role)
         )
 
         try:

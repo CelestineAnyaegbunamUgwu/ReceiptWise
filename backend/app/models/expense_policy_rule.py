@@ -1,7 +1,7 @@
 
 import uuid
 from datetime import datetime, timezone
-
+from decimal import Decimal
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
@@ -54,9 +54,9 @@ class ExpensePolicyRule(Base):
         nullable=False,
     )
 
-    max_amount: Mapped[float] = mapped_column(
-        Numeric(12, 2),
-        nullable=False,
+    max_amount: Mapped[Decimal] = mapped_column(
+    Numeric(12, 2),
+    nullable=False,
     )
 
     currency: Mapped[str] = mapped_column(

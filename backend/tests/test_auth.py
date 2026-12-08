@@ -9,8 +9,7 @@ from sqlalchemy import select
 
 from app.database import SessionLocal
 from app.main import app
-from app.models import User
-
+from app.models import Role, User, UserRole
 
 client = TestClient(app)
 
@@ -232,5 +231,30 @@ def test_inactive_user_is_rejected(registered_user):
             )
 
         assert exc_info.value.status_code == 401
+    finally:
+        db.close()
+
+
+def test_registration_assigns_only_employee_role(registered_user):
+    db = SessionLocal()
+
+    try:
+        user = db.get(User, registered_user["user_id"])
+
+        assert user is not None
+
+        assigned_roles = (
+            db.query(Role.name)
+            .join(UserRole, UserRole.role_id == Role.id)
+            .filter(UserRole.user_id == user.id)
+            .all()
+        )
+
+        role_names = {role_name for (role_name,) in assigned_roles}
+
+        assert role_names == {"Employee"}
+        assert "Approver" not in role_names
+        assert "Administrator" not in role_names
+
     finally:
         db.close()
