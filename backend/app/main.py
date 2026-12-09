@@ -9,6 +9,8 @@ from app.database import get_db
 from app.routes.auth import router as auth_router
 from app.routes.receipts import router as receipts_router
 from app.routes.expenses import router as expenses_router
+from app.routes.approvals import router as approvals_router
+from app.routes.reviews import router as reviews_router
 
 
 # Initialize the ReceiptWise application.
@@ -23,6 +25,8 @@ app = FastAPI(
 app.include_router(auth_router)
 app.include_router(receipts_router)
 app.include_router(expenses_router)
+app.include_router(approvals_router)
+app.include_router(reviews_router)
 
 
 @app.get("/")

@@ -40,3 +40,31 @@ def get_current_user(
         raise credentials_exception
 
     return user
+
+
+def require_roles(*allowed_roles: str):
+    """
+    Restrict an endpoint to users assigned at least one
+    of the specified roles.
+    """
+
+    if not allowed_roles:
+        raise ValueError("At least one permitted role is required.")
+
+    def role_checker(
+        current_user: User = Depends(get_current_user),
+    ) -> User:
+        assigned_roles = {
+            user_role.role.name
+            for user_role in current_user.user_roles
+        }
+
+        if not assigned_roles.intersection(allowed_roles):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You do not have permission to perform this action.",
+            )
+
+        return current_user
+
+    return role_checker
