@@ -474,7 +474,7 @@ The project will be developed by three members.
 |---|---|---|
 | Member 1 – Celestine Anyaegbunam Ugwu | Backend and database | FastAPI, PostgreSQL, authentication, policy and workflow services |
 | Member 2 – Dheeraj Erpa | AI and document processing | OCR, extraction, provenance, CORD evaluation and financial validation |
-| Member 3 – Humphrey Kobi Momanyi | Frontend and testing | React interface, dashboards, human review, integration and usability testing |
+| Member 3 – Humphrey Kobi Momanyi | Frontend development and testing | React interface, dashboards, human review, integration and usability testing |
 
 All three members will contribute to documentation, integration, testing and final system demonstrations.
 
